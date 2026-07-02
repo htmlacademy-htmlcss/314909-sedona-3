@@ -211,9 +211,13 @@ input[type="number"] {
 .navigation-user {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 0;
   margin: 0;
   padding: 0;
+}
+
+.navigation-user-item:last-child {
+  margin-left: 20px;
 }
 
 .navigation-link-user {
@@ -264,9 +268,9 @@ input[type="number"] {
   z-index: 1;
   left: 0;
   bottom: -1px;
-  width: calc(100% - 12px - 12px);
+  width: calc(100% - 16px - 16px);
   height: 2px;
-  margin-left: 12px;
+  margin-left: 16px;
   background-color: #756257;
   content: "";
 }
@@ -282,12 +286,10 @@ input[type="number"] {
 }
 
 .navigation-wish {
-  max-width: 92px;
-  min-width: 92px;
   padding-top: 8px;
   padding-bottom: 8px;
-  padding-left: 34px;
-  padding-right: 34px;
+  padding-left: 50px;
+  padding-right: 50px;
   height: min-content;
   font-family: inherit;
   font-style: inherit;
@@ -796,25 +798,17 @@ a.breadcrumbs-link:active {
   color: #ffffff;
 }
 
-.control-input:hover ~ .check-title {
-  color: #d0dde9;
+.control:has(.control-input:hover) {
+  opacity: 0.6;
 }
 
-.control-input:hover ~ .check-pointer {
-  background-color: #d0dde9;
+.control:has(.control-input:active) {
+  opacity: 0.3;
 }
 
 .control-input:focus ~ .check-pointer {
   background-color: #ffffff;
   outline: 3px solid #83b3d3;
-}
-
-.control-input:active ~ .check-title {
-  color: #d0dde9;
-}
-
-.control-input:active ~ .check-pointer {
-  background-color: #d0dde9;
 }
 
 .control-input:disabled ~ .check-title {
@@ -858,25 +852,9 @@ a.breadcrumbs-link:active {
   color: #ffffff;
 }
 
-.control-input:hover ~ .radio-title {
-  color: #d0dde9;
-}
-
-.control-input:hover ~ .radio-pointer {
-  background-color: #d0dde9;
-}
-
 .control-input:focus ~ .radio-pointer {
   background-color: #ffffff;
   outline: 3px solid #83b3d3;
-}
-
-.control-input:active ~ .radio-title {
-  color: #d0dde9;
-}
-
-.control-input:active ~ .radio-pointer {
-  background-color: #d0dde9;
 }
 
 .control-input:disabled ~ .radio-title {
@@ -889,14 +867,14 @@ a.breadcrumbs-link:active {
 
 .control-input[type="radio"]:checked + .radio-pointer::before {
   position: absolute;
-  width: 20px;
-  height: 20px;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 15px 15px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #3f5e72;
   content: "";
-  background-image: url("../img/catalog/black-circle.svg");
-  background-repeat: no-repeat;
 }
 
 /* Фильтр цены */
@@ -926,20 +904,27 @@ a.breadcrumbs-link:active {
   color: #000000;
   background-color: #f2f2f2;
   border: none;
+  appearance: textfield;
+}
+
+.price-filter-input::-webkit-outer-spin-button,
+.price-filter-input::-webkit-inner-spin-button {
+  appearance: none;
+  margin: 0;
 }
 
 .price-filter-input:hover {
-  background-color: #e6e6e6;
+  background-color: #e5e5e5;
 }
 
 .price-filter-input:focus {
-  background-color: #e6e6e6;
+  background-color: #e5e5e5;
   outline: 3px solid #83b3d3;
   border-radius: 4px;
 }
 
 .price-filter-input:active {
-  background-color: #e6e6e6;
+  background-color: #e5e5e5;
 }
 
 .price-filter-input-min {
@@ -1055,7 +1040,7 @@ a.breadcrumbs-link:active {
 }
 
 .control-button:hover:not(.active-button) {
-  color: #b8c4c7;
+  opacity: 0.6;
 }
 
 .control-button:focus-visible:not(.active-button) {
@@ -1088,7 +1073,7 @@ a.breadcrumbs-link:active {
 }
 
 .active-button:active {
-  color: #a7cae0;
+  color: rgba(255, 255, 255, 0.3);
   background-color: #82b3d3;
 }
 
@@ -1420,7 +1405,7 @@ a.breadcrumbs-link:active {
 }
 
 .decorative-stars-four {
-  width: 88px;
+  width: 90px;
 }
 
 .decorative-stars-five {
@@ -1477,8 +1462,8 @@ a.breadcrumbs-link:active {
 }
 
 .pagination-link:active:not(.pagination-link-special) {
-  color: rgba(255, 255, 255, 0.3);
   background-color: #82b3d3;
+  color: rgba(255, 255, 255, 0.3);
 }
 
 .pagination-link-special {
@@ -1639,12 +1624,12 @@ a.breadcrumbs-link:active {
   padding: 5px;
   max-width: 450px;
   font-family: inherit;
-  font-style: inherit;
+  font-style: normal;
+  font-weight: 400;
   font-size: 40px;
   line-height: 40px;
   text-decoration: none;
   text-align: center;
-  text-transform: uppercase;
   color: #000000;
 }
 
@@ -1657,7 +1642,7 @@ a.breadcrumbs-link:active {
 }
 
 .footer-phone:active {
-  color: rgba(117, 97, 87, 0.3);
+  color: #756157;
 }
 
 .academy-link {
@@ -1685,7 +1670,7 @@ a.breadcrumbs-link:active {
 }
 
 .academy-link:active {
-  color: rgba(117, 97, 87, 0.3);
+  color: #756157;
 }
 
 .footer-icon {
@@ -1700,15 +1685,8 @@ a.breadcrumbs-link:active {
   justify-content: center;
   box-sizing: border-box;
   padding: 16px 12px;
-  font-family: inherit;
-  font-style: inherit;
-  font-weight: 700;
-  font-size: 20px;
-  line-height: 36px;
   text-decoration: none;
-  text-transform: none;
-  text-align: center;
-  color: #83b3d3;
+  color: #82b3d3;
 }
 
 .footer-symbol:hover {
@@ -1720,7 +1698,7 @@ a.breadcrumbs-link:active {
 }
 
 .footer-symbol:active {
-  color: rgba(104, 162, 202, 0.3);
+  color: #68a2ca;
 }
 
 .footer-social,
@@ -1776,13 +1754,15 @@ a.breadcrumbs-link:active {
   position: fixed;
   top: 0;
   left: 0;
+  z-index: 100;
   display: none;
   width: 100%;
   height: 100%;
   background-color: rgba(242, 242, 242, 0.8);
 }
 
-.modal-container:target {
+.modal-container:target,
+.modal-container-open {
   display: flex;
 }
 
@@ -1829,7 +1809,11 @@ a.breadcrumbs-link:active {
 
 .modal-close-button:hover,
 .modal-close-button:focus-visible {
-  background-color: #e5e5e5;
+  background-color: #e6e6e6;
+}
+
+.modal-close-button:active {
+  background-color: #e6e6e6;
 }
 
 .modal-close-button:disabled,
@@ -1955,20 +1939,23 @@ a.breadcrumbs-link:active {
 }
 
 .decrease:hover svg,
-.decrease:focus-visible svg,
-.increase:hover svg,
-.increase:focus-visible svg {
+.increase:hover svg {
   fill: #000000;
 }
 
 .decrease:focus-visible,
 .increase:focus-visible {
-  outline: 3px solid #83b3d3;
+  outline: 3px solid #82b3d3;
 }
 
-.decrease:active svg,
-.increase:active svg {
-  fill: rgba(117, 97, 87, 0.3);
+.decrease:focus-visible svg,
+.increase:focus-visible svg {
+  fill: #000000;
+}
+
+.decrease:active,
+.increase:active {
+  opacity: 0.2;
 }
 
 .modal-search-count-input {
@@ -1987,6 +1974,12 @@ a.breadcrumbs-link:active {
   border-radius: 4px;
   z-index: 1;
   appearance: textfield;
+}
+
+.modal-search-count-input::-webkit-outer-spin-button,
+.modal-search-count-input::-webkit-inner-spin-button {
+  appearance: none;
+  margin: 0;
 }
 
 .modal-search-count-input:hover {
