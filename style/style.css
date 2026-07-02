@@ -223,11 +223,18 @@ input[type="number"] {
   width: 44px;
   height: 64px;
   box-sizing: border-box;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.navigation-link-search {
+  background-image: url("../img/header/search.svg");
 }
 
 .navigation-link-container {
   position: relative;
   max-width: 44px;
+  background-image: url("../img/header/heart.svg");
 }
 
 .like-number {
