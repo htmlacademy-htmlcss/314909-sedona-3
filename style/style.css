@@ -208,17 +208,10 @@ input[type="number"] {
   color: rgba(117, 97, 87, 0.3);
 }
 
-.user-container {
-  display: flex;
-  gap: 20px;
-  width: 268px;
-}
-
 .navigation-user {
   display: flex;
-  flex-wrap: wrap;
-  min-width: 88px;
-  max-width: 170px;
+  align-items: center;
+  gap: 20px;
   margin: 0;
   padding: 0;
 }
@@ -289,7 +282,6 @@ input[type="number"] {
   padding-left: 34px;
   padding-right: 34px;
   height: min-content;
-  margin-top: 14px;
   font-family: inherit;
   font-style: inherit;
   font-weight: 700;
