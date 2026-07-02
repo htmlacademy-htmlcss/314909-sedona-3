@@ -1497,6 +1497,13 @@ a.breadcrumbs-link:active {
 
 /* footer */
 .page-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-left: 70px;
+  padding-right: 70px;
+  padding-top: 40px;
+  padding-bottom: 30px;
   margin-top: auto;
 }
 
@@ -1709,13 +1716,11 @@ a.breadcrumbs-link:active {
   color: rgba(104, 162, 202, 0.3);
 }
 
-.footer-social {
+.footer-social,
+.footer-contacts,
+.footer-copyright {
   display: flex;
-  justify-content: space-between;
-  padding-left: 70px;
-  padding-right: 70px;
-  padding-top: 40px;
-  padding-bottom: 30px;
+  align-items: center;
 }
 
 .footer-list {
